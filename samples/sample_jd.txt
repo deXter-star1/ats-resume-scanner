@@ -1,0 +1,25 @@
+AI/ML Engineer - Fresher | Payplex Technologies
+Hinjewadi, Pune | Full-time
+
+About Us
+Payplex is a 10 year old fintech company building payment infrastructure.
+We offer competitive compensation and health benefits.
+
+What You'll Do
+- Build and ship production ML services using Python and FastAPI
+- Design retrieval pipelines over vector stores for internal knowledge search
+- Work with stakeholders across compliance and product to scale deployments
+
+Required Qualifications
+- Bachelor's degree in Computer Science, Engineering or equivalent
+- 0-1 years of experience; freshers welcome
+- Strong proficiency in Python and SQL
+- Hands-on experience with PyTorch or TensorFlow
+- Solid understanding of machine learning fundamentals and model evaluation
+- Must have experience with Docker and REST API design
+
+Nice to Have
+- Familiarity with Kubernetes and AWS
+- Exposure to LangChain or LlamaIndex
+- Experience with Kafka is a plus
+- Knowledge of PostgreSQL preferred

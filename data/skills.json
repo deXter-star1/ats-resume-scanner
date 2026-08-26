@@ -1,0 +1,1201 @@
+{
+  "version": "1.0",
+  "notes": "parent = 'knowing the child implies partial credit for the parent'. category = sibling pool for weak partial credit.",
+  "skills": {
+    "python": {
+      "name": "Python",
+      "category": "language",
+      "aliases": [
+        "python3",
+        "python 3",
+        "py"
+      ]
+    },
+    "java": {
+      "name": "Java",
+      "category": "language",
+      "aliases": [
+        "core java",
+        "java se"
+      ]
+    },
+    "javascript": {
+      "name": "JavaScript",
+      "category": "language",
+      "aliases": [
+        "js",
+        "ecmascript",
+        "es6"
+      ]
+    },
+    "typescript": {
+      "name": "TypeScript",
+      "category": "language",
+      "aliases": [
+        "ts"
+      ],
+      "parent": "javascript"
+    },
+    "cpp": {
+      "name": "C++",
+      "category": "language",
+      "aliases": [
+        "c plus plus",
+        "cplusplus"
+      ]
+    },
+    "c": {
+      "name": "C",
+      "category": "language",
+      "aliases": [
+        "c language",
+        "ansi c"
+      ]
+    },
+    "csharp": {
+      "name": "C#",
+      "category": "language",
+      "aliases": [
+        "c sharp",
+        "csharp",
+        "dotnet c#"
+      ]
+    },
+    "go": {
+      "name": "Go",
+      "category": "language",
+      "aliases": [
+        "golang"
+      ]
+    },
+    "rust": {
+      "name": "Rust",
+      "category": "language",
+      "aliases": []
+    },
+    "ruby": {
+      "name": "Ruby",
+      "category": "language",
+      "aliases": []
+    },
+    "php": {
+      "name": "PHP",
+      "category": "language",
+      "aliases": []
+    },
+    "scala": {
+      "name": "Scala",
+      "category": "language",
+      "aliases": []
+    },
+    "kotlin": {
+      "name": "Kotlin",
+      "category": "language",
+      "aliases": []
+    },
+    "swift": {
+      "name": "Swift",
+      "category": "language",
+      "aliases": []
+    },
+    "r": {
+      "name": "R",
+      "category": "language",
+      "aliases": [
+        "r language",
+        "r programming"
+      ]
+    },
+    "matlab": {
+      "name": "MATLAB",
+      "category": "language",
+      "aliases": []
+    },
+    "sql": {
+      "name": "SQL",
+      "category": "language",
+      "aliases": [
+        "structured query language"
+      ]
+    },
+    "bash": {
+      "name": "Bash",
+      "category": "language",
+      "aliases": [
+        "shell scripting",
+        "shell",
+        "zsh"
+      ]
+    },
+    "django": {
+      "name": "Django",
+      "category": "web_backend",
+      "aliases": [
+        "django rest framework",
+        "drf"
+      ],
+      "parent": "python"
+    },
+    "flask": {
+      "name": "Flask",
+      "category": "web_backend",
+      "aliases": [],
+      "parent": "python"
+    },
+    "fastapi": {
+      "name": "FastAPI",
+      "category": "web_backend",
+      "aliases": [
+        "fast api"
+      ],
+      "parent": "python"
+    },
+    "express": {
+      "name": "Express.js",
+      "category": "web_backend",
+      "aliases": [
+        "express",
+        "expressjs"
+      ],
+      "parent": "nodejs"
+    },
+    "nodejs": {
+      "name": "Node.js",
+      "category": "web_backend",
+      "aliases": [
+        "node",
+        "nodejs",
+        "node js"
+      ],
+      "parent": "javascript"
+    },
+    "spring": {
+      "name": "Spring",
+      "category": "web_backend",
+      "aliases": [
+        "spring boot",
+        "springboot"
+      ],
+      "parent": "java"
+    },
+    "rails": {
+      "name": "Ruby on Rails",
+      "category": "web_backend",
+      "aliases": [
+        "rails"
+      ],
+      "parent": "ruby"
+    },
+    "laravel": {
+      "name": "Laravel",
+      "category": "web_backend",
+      "aliases": [],
+      "parent": "php"
+    },
+    "dotnet": {
+      "name": ".NET",
+      "category": "web_backend",
+      "aliases": [
+        "asp.net",
+        "aspnet",
+        "dot net"
+      ],
+      "parent": "csharp"
+    },
+    "react": {
+      "name": "React",
+      "category": "web_frontend",
+      "aliases": [
+        "react.js",
+        "reactjs",
+        "react js"
+      ],
+      "parent": "javascript"
+    },
+    "angular": {
+      "name": "Angular",
+      "category": "web_frontend",
+      "aliases": [
+        "angularjs",
+        "angular.js"
+      ],
+      "parent": "javascript"
+    },
+    "vue": {
+      "name": "Vue.js",
+      "category": "web_frontend",
+      "aliases": [
+        "vue",
+        "vuejs"
+      ],
+      "parent": "javascript"
+    },
+    "nextjs": {
+      "name": "Next.js",
+      "category": "web_frontend",
+      "aliases": [
+        "next js",
+        "nextjs"
+      ],
+      "parent": "react"
+    },
+    "svelte": {
+      "name": "Svelte",
+      "category": "web_frontend",
+      "aliases": [
+        "sveltekit"
+      ],
+      "parent": "javascript"
+    },
+    "html": {
+      "name": "HTML",
+      "category": "web_frontend",
+      "aliases": [
+        "html5"
+      ]
+    },
+    "css": {
+      "name": "CSS",
+      "category": "web_frontend",
+      "aliases": [
+        "css3"
+      ]
+    },
+    "tailwind": {
+      "name": "Tailwind CSS",
+      "category": "web_frontend",
+      "aliases": [
+        "tailwindcss",
+        "tailwind"
+      ],
+      "parent": "css"
+    },
+    "bootstrap": {
+      "name": "Bootstrap",
+      "category": "web_frontend",
+      "aliases": [],
+      "parent": "css"
+    },
+    "jquery": {
+      "name": "jQuery",
+      "category": "web_frontend",
+      "aliases": [],
+      "parent": "javascript"
+    },
+    "streamlit": {
+      "name": "Streamlit",
+      "category": "web_frontend",
+      "aliases": [],
+      "parent": "python"
+    },
+    "postgresql": {
+      "name": "PostgreSQL",
+      "category": "database_sql",
+      "aliases": [
+        "postgres",
+        "psql"
+      ],
+      "parent": "sql"
+    },
+    "mysql": {
+      "name": "MySQL",
+      "category": "database_sql",
+      "aliases": [
+        "my sql"
+      ],
+      "parent": "sql"
+    },
+    "sqlite": {
+      "name": "SQLite",
+      "category": "database_sql",
+      "aliases": [
+        "sqlite3"
+      ],
+      "parent": "sql"
+    },
+    "mssql": {
+      "name": "SQL Server",
+      "category": "database_sql",
+      "aliases": [
+        "microsoft sql server",
+        "mssql",
+        "t-sql",
+        "tsql"
+      ],
+      "parent": "sql"
+    },
+    "oracle_db": {
+      "name": "Oracle DB",
+      "category": "database_sql",
+      "aliases": [
+        "oracle database",
+        "pl/sql",
+        "plsql"
+      ],
+      "parent": "sql"
+    },
+    "mongodb": {
+      "name": "MongoDB",
+      "category": "database_nosql",
+      "aliases": [
+        "mongo"
+      ]
+    },
+    "redis": {
+      "name": "Redis",
+      "category": "database_nosql",
+      "aliases": []
+    },
+    "cassandra": {
+      "name": "Cassandra",
+      "category": "database_nosql",
+      "aliases": [
+        "apache cassandra"
+      ]
+    },
+    "dynamodb": {
+      "name": "DynamoDB",
+      "category": "database_nosql",
+      "aliases": [
+        "dynamo db"
+      ],
+      "parent": "aws"
+    },
+    "elasticsearch": {
+      "name": "Elasticsearch",
+      "category": "database_nosql",
+      "aliases": [
+        "elastic search",
+        "elk"
+      ]
+    },
+    "neo4j": {
+      "name": "Neo4j",
+      "category": "database_nosql",
+      "aliases": [
+        "graph database"
+      ]
+    },
+    "chromadb": {
+      "name": "ChromaDB",
+      "category": "vector_db",
+      "aliases": [
+        "chroma db",
+        "chroma"
+      ]
+    },
+    "pinecone": {
+      "name": "Pinecone",
+      "category": "vector_db",
+      "aliases": []
+    },
+    "faiss": {
+      "name": "FAISS",
+      "category": "vector_db",
+      "aliases": [
+        "facebook ai similarity search"
+      ]
+    },
+    "weaviate": {
+      "name": "Weaviate",
+      "category": "vector_db",
+      "aliases": []
+    },
+    "qdrant": {
+      "name": "Qdrant",
+      "category": "vector_db",
+      "aliases": []
+    },
+    "milvus": {
+      "name": "Milvus",
+      "category": "vector_db",
+      "aliases": []
+    },
+    "machine_learning": {
+      "name": "Machine Learning",
+      "category": "ai_core",
+      "aliases": [
+        "ml",
+        "statistical learning"
+      ],
+      "parent": "artificial_intelligence"
+    },
+    "deep_learning": {
+      "name": "Deep Learning",
+      "category": "ai_core",
+      "aliases": [
+        "dl",
+        "neural networks",
+        "neural network"
+      ],
+      "parent": "machine_learning"
+    },
+    "nlp": {
+      "name": "Natural Language Processing",
+      "category": "ai_core",
+      "aliases": [
+        "nlp",
+        "text mining",
+        "text analytics"
+      ],
+      "parent": "machine_learning"
+    },
+    "computer_vision": {
+      "name": "Computer Vision",
+      "category": "ai_core",
+      "aliases": [
+        "cv",
+        "image processing",
+        "object detection"
+      ],
+      "parent": "machine_learning"
+    },
+    "reinforcement_learning": {
+      "name": "Reinforcement Learning",
+      "category": "ai_core",
+      "aliases": [
+        "rl"
+      ],
+      "parent": "machine_learning"
+    },
+    "generative_ai": {
+      "name": "Generative AI",
+      "category": "ai_core",
+      "aliases": [
+        "gen ai",
+        "genai",
+        "generative artificial intelligence"
+      ],
+      "parent": "deep_learning"
+    },
+    "llm": {
+      "name": "Large Language Models",
+      "category": "ai_core",
+      "aliases": [
+        "llms",
+        "large language model",
+        "foundation models"
+      ],
+      "parent": "generative_ai"
+    },
+    "rag": {
+      "name": "RAG",
+      "category": "ai_core",
+      "aliases": [
+        "retrieval augmented generation",
+        "retrieval-augmented generation"
+      ],
+      "parent": "llm"
+    },
+    "prompt_engineering": {
+      "name": "Prompt Engineering",
+      "category": "ai_core",
+      "aliases": [
+        "prompting",
+        "prompt design"
+      ],
+      "parent": "llm"
+    },
+    "fine_tuning": {
+      "name": "Fine-tuning",
+      "category": "ai_core",
+      "aliases": [
+        "finetuning",
+        "lora",
+        "peft",
+        "sft"
+      ],
+      "parent": "llm"
+    },
+    "embeddings": {
+      "name": "Embeddings",
+      "category": "ai_core",
+      "aliases": [
+        "vector embeddings",
+        "sentence embeddings",
+        "word2vec"
+      ],
+      "parent": "nlp"
+    },
+    "transformers": {
+      "name": "Transformers",
+      "category": "ai_core",
+      "aliases": [
+        "transformer architecture",
+        "bert",
+        "gpt architecture",
+        "attention mechanism"
+      ],
+      "parent": "deep_learning"
+    },
+    "agents": {
+      "name": "AI Agents",
+      "category": "ai_core",
+      "aliases": [
+        "agentic ai",
+        "multi-agent",
+        "agent orchestration",
+        "ai agent"
+      ],
+      "parent": "llm"
+    },
+    "tensorflow": {
+      "name": "TensorFlow",
+      "category": "ml_framework",
+      "aliases": [
+        "tf"
+      ],
+      "parent": "deep_learning"
+    },
+    "pytorch": {
+      "name": "PyTorch",
+      "category": "ml_framework",
+      "aliases": [
+        "torch"
+      ],
+      "parent": "deep_learning"
+    },
+    "keras": {
+      "name": "Keras",
+      "category": "ml_framework",
+      "aliases": [],
+      "parent": "tensorflow"
+    },
+    "scikit_learn": {
+      "name": "scikit-learn",
+      "category": "ml_framework",
+      "aliases": [
+        "sklearn",
+        "scikit learn"
+      ],
+      "parent": "machine_learning"
+    },
+    "xgboost": {
+      "name": "XGBoost",
+      "category": "ml_framework",
+      "aliases": [],
+      "parent": "machine_learning"
+    },
+    "lightgbm": {
+      "name": "LightGBM",
+      "category": "ml_framework",
+      "aliases": [
+        "lgbm"
+      ],
+      "parent": "machine_learning"
+    },
+    "huggingface": {
+      "name": "Hugging Face",
+      "category": "ml_framework",
+      "aliases": [
+        "huggingface",
+        "hf transformers"
+      ],
+      "parent": "transformers"
+    },
+    "langchain": {
+      "name": "LangChain",
+      "category": "ml_framework",
+      "aliases": [
+        "lang chain"
+      ],
+      "parent": "llm"
+    },
+    "llamaindex": {
+      "name": "LlamaIndex",
+      "category": "ml_framework",
+      "aliases": [
+        "llama index",
+        "gpt index"
+      ],
+      "parent": "llm"
+    },
+    "langgraph": {
+      "name": "LangGraph",
+      "category": "ml_framework",
+      "aliases": [
+        "lang graph"
+      ],
+      "parent": "langchain"
+    },
+    "opencv": {
+      "name": "OpenCV",
+      "category": "ml_framework",
+      "aliases": [
+        "cv2"
+      ],
+      "parent": "computer_vision"
+    },
+    "spacy": {
+      "name": "spaCy",
+      "category": "ml_framework",
+      "aliases": [],
+      "parent": "nlp"
+    },
+    "nltk": {
+      "name": "NLTK",
+      "category": "ml_framework",
+      "aliases": [
+        "natural language toolkit"
+      ],
+      "parent": "nlp"
+    },
+    "mlflow": {
+      "name": "MLflow",
+      "category": "mlops",
+      "aliases": [
+        "ml flow"
+      ]
+    },
+    "kubeflow": {
+      "name": "Kubeflow",
+      "category": "mlops",
+      "aliases": []
+    },
+    "dvc": {
+      "name": "DVC",
+      "category": "mlops",
+      "aliases": [
+        "data version control"
+      ]
+    },
+    "weights_biases": {
+      "name": "Weights & Biases",
+      "category": "mlops",
+      "aliases": [
+        "wandb",
+        "weights and biases"
+      ]
+    },
+    "pandas": {
+      "name": "Pandas",
+      "category": "data_tool",
+      "aliases": [],
+      "parent": "python"
+    },
+    "numpy": {
+      "name": "NumPy",
+      "category": "data_tool",
+      "aliases": [
+        "numeric python"
+      ],
+      "parent": "python"
+    },
+    "matplotlib": {
+      "name": "Matplotlib",
+      "category": "data_tool",
+      "aliases": [],
+      "parent": "python"
+    },
+    "seaborn": {
+      "name": "Seaborn",
+      "category": "data_tool",
+      "aliases": [],
+      "parent": "matplotlib"
+    },
+    "plotly": {
+      "name": "Plotly",
+      "category": "data_tool",
+      "aliases": []
+    },
+    "spark": {
+      "name": "Apache Spark",
+      "category": "big_data",
+      "aliases": [
+        "spark",
+        "pyspark"
+      ]
+    },
+    "hadoop": {
+      "name": "Hadoop",
+      "category": "big_data",
+      "aliases": [
+        "hdfs",
+        "mapreduce"
+      ]
+    },
+    "kafka": {
+      "name": "Apache Kafka",
+      "category": "big_data",
+      "aliases": [
+        "kafka"
+      ]
+    },
+    "airflow": {
+      "name": "Apache Airflow",
+      "category": "big_data",
+      "aliases": [
+        "airflow"
+      ]
+    },
+    "databricks": {
+      "name": "Databricks",
+      "category": "big_data",
+      "aliases": []
+    },
+    "snowflake": {
+      "name": "Snowflake",
+      "category": "big_data",
+      "aliases": []
+    },
+    "dbt": {
+      "name": "dbt",
+      "category": "big_data",
+      "aliases": [
+        "data build tool"
+      ]
+    },
+    "etl": {
+      "name": "ETL",
+      "category": "big_data",
+      "aliases": [
+        "elt",
+        "data pipeline",
+        "data pipelines"
+      ]
+    },
+    "tableau": {
+      "name": "Tableau",
+      "category": "bi_tool",
+      "aliases": []
+    },
+    "powerbi": {
+      "name": "Power BI",
+      "category": "bi_tool",
+      "aliases": [
+        "powerbi",
+        "microsoft power bi"
+      ]
+    },
+    "looker": {
+      "name": "Looker",
+      "category": "bi_tool",
+      "aliases": []
+    },
+    "excel": {
+      "name": "Excel",
+      "category": "bi_tool",
+      "aliases": [
+        "microsoft excel",
+        "ms excel",
+        "advanced excel"
+      ]
+    },
+    "aws": {
+      "name": "AWS",
+      "category": "cloud",
+      "aliases": [
+        "amazon web services"
+      ]
+    },
+    "azure": {
+      "name": "Azure",
+      "category": "cloud",
+      "aliases": [
+        "microsoft azure"
+      ]
+    },
+    "gcp": {
+      "name": "Google Cloud",
+      "category": "cloud",
+      "aliases": [
+        "gcp",
+        "google cloud platform"
+      ]
+    },
+    "sagemaker": {
+      "name": "SageMaker",
+      "category": "cloud",
+      "aliases": [
+        "aws sagemaker"
+      ],
+      "parent": "aws"
+    },
+    "vertex_ai": {
+      "name": "Vertex AI",
+      "category": "cloud",
+      "aliases": [
+        "google vertex ai"
+      ],
+      "parent": "gcp"
+    },
+    "lambda": {
+      "name": "AWS Lambda",
+      "category": "cloud",
+      "aliases": [
+        "serverless functions"
+      ],
+      "parent": "aws"
+    },
+    "s3": {
+      "name": "Amazon S3",
+      "category": "cloud",
+      "aliases": [
+        "s3"
+      ],
+      "parent": "aws"
+    },
+    "ec2": {
+      "name": "Amazon EC2",
+      "category": "cloud",
+      "aliases": [
+        "ec2"
+      ],
+      "parent": "aws"
+    },
+    "docker": {
+      "name": "Docker",
+      "category": "devops",
+      "aliases": [
+        "containerization",
+        "containers"
+      ]
+    },
+    "kubernetes": {
+      "name": "Kubernetes",
+      "category": "devops",
+      "aliases": [
+        "k8s"
+      ],
+      "parent": "docker"
+    },
+    "jenkins": {
+      "name": "Jenkins",
+      "category": "devops",
+      "aliases": []
+    },
+    "cicd": {
+      "name": "CI/CD",
+      "category": "devops",
+      "aliases": [
+        "ci/cd",
+        "continuous integration",
+        "continuous deployment",
+        "ci cd"
+      ]
+    },
+    "terraform": {
+      "name": "Terraform",
+      "category": "devops",
+      "aliases": [
+        "infrastructure as code",
+        "iac"
+      ]
+    },
+    "ansible": {
+      "name": "Ansible",
+      "category": "devops",
+      "aliases": []
+    },
+    "github_actions": {
+      "name": "GitHub Actions",
+      "category": "devops",
+      "aliases": [
+        "gh actions"
+      ],
+      "parent": "cicd"
+    },
+    "nginx": {
+      "name": "Nginx",
+      "category": "devops",
+      "aliases": []
+    },
+    "linux": {
+      "name": "Linux",
+      "category": "devops",
+      "aliases": [
+        "unix",
+        "ubuntu"
+      ]
+    },
+    "git": {
+      "name": "Git",
+      "category": "tooling",
+      "aliases": [
+        "version control"
+      ]
+    },
+    "github": {
+      "name": "GitHub",
+      "category": "tooling",
+      "aliases": [],
+      "parent": "git"
+    },
+    "gitlab": {
+      "name": "GitLab",
+      "category": "tooling",
+      "aliases": [],
+      "parent": "git"
+    },
+    "jira": {
+      "name": "Jira",
+      "category": "tooling",
+      "aliases": []
+    },
+    "postman": {
+      "name": "Postman",
+      "category": "tooling",
+      "aliases": []
+    },
+    "figma": {
+      "name": "Figma",
+      "category": "tooling",
+      "aliases": []
+    },
+    "rest_api": {
+      "name": "REST API",
+      "category": "architecture",
+      "aliases": [
+        "rest",
+        "restful api",
+        "restful apis",
+        "rest apis"
+      ]
+    },
+    "graphql": {
+      "name": "GraphQL",
+      "category": "architecture",
+      "aliases": []
+    },
+    "grpc": {
+      "name": "gRPC",
+      "category": "architecture",
+      "aliases": []
+    },
+    "microservices": {
+      "name": "Microservices",
+      "category": "architecture",
+      "aliases": [
+        "microservice architecture"
+      ]
+    },
+    "websockets": {
+      "name": "WebSockets",
+      "category": "architecture",
+      "aliases": [
+        "websocket",
+        "socket.io"
+      ]
+    },
+    "system_design": {
+      "name": "System Design",
+      "category": "architecture",
+      "aliases": [
+        "software architecture",
+        "distributed systems"
+      ]
+    },
+    "testing": {
+      "name": "Testing",
+      "category": "quality",
+      "aliases": [
+        "unit testing",
+        "software testing",
+        "qa"
+      ]
+    },
+    "pytest": {
+      "name": "pytest",
+      "category": "quality",
+      "aliases": [],
+      "parent": "testing"
+    },
+    "selenium": {
+      "name": "Selenium",
+      "category": "quality",
+      "aliases": [],
+      "parent": "testing"
+    },
+    "jest": {
+      "name": "Jest",
+      "category": "quality",
+      "aliases": [],
+      "parent": "testing"
+    },
+    "agile": {
+      "name": "Agile",
+      "category": "process",
+      "aliases": [
+        "scrum",
+        "kanban",
+        "agile methodology"
+      ]
+    },
+    "tdd": {
+      "name": "TDD",
+      "category": "process",
+      "aliases": [
+        "test driven development",
+        "test-driven development"
+      ],
+      "parent": "testing"
+    },
+    "statistics": {
+      "name": "Statistics",
+      "category": "quant",
+      "aliases": [
+        "statistical analysis",
+        "applied statistics"
+      ]
+    },
+    "probability": {
+      "name": "Probability",
+      "category": "quant",
+      "aliases": [
+        "probability theory"
+      ],
+      "parent": "statistics"
+    },
+    "linear_algebra": {
+      "name": "Linear Algebra",
+      "category": "quant",
+      "aliases": []
+    },
+    "ab_testing": {
+      "name": "A/B Testing",
+      "category": "quant",
+      "aliases": [
+        "ab testing",
+        "a/b test",
+        "experimentation"
+      ],
+      "parent": "statistics"
+    },
+    "data_analysis": {
+      "name": "Data Analysis",
+      "category": "quant",
+      "aliases": [
+        "data analytics",
+        "exploratory data analysis",
+        "eda"
+      ]
+    },
+    "data_visualization": {
+      "name": "Data Visualization",
+      "category": "quant",
+      "aliases": [
+        "data viz",
+        "dataviz"
+      ]
+    },
+    "feature_engineering": {
+      "name": "Feature Engineering",
+      "category": "quant",
+      "aliases": [],
+      "parent": "machine_learning"
+    },
+    "model_evaluation": {
+      "name": "Model Evaluation",
+      "category": "quant",
+      "aliases": [
+        "model validation",
+        "cross validation",
+        "cross-validation"
+      ],
+      "parent": "machine_learning"
+    },
+    "time_series": {
+      "name": "Time Series Analysis",
+      "category": "quant",
+      "aliases": [
+        "forecasting",
+        "time-series"
+      ],
+      "parent": "statistics"
+    },
+    "embedded_c": {
+      "name": "Embedded C",
+      "category": "embedded",
+      "aliases": [
+        "embedded systems"
+      ],
+      "parent": "c"
+    },
+    "iot": {
+      "name": "IoT",
+      "category": "embedded",
+      "aliases": [
+        "internet of things"
+      ]
+    },
+    "arduino": {
+      "name": "Arduino",
+      "category": "embedded",
+      "aliases": [],
+      "parent": "embedded_c"
+    },
+    "raspberry_pi": {
+      "name": "Raspberry Pi",
+      "category": "embedded",
+      "aliases": [
+        "raspberrypi"
+      ]
+    },
+    "edge_ml": {
+      "name": "Edge ML",
+      "category": "embedded",
+      "aliases": [
+        "edge ai",
+        "tinyml",
+        "on-device ml"
+      ],
+      "parent": "machine_learning"
+    },
+    "communication": {
+      "name": "Communication",
+      "category": "soft",
+      "aliases": [
+        "communication skills",
+        "verbal communication"
+      ]
+    },
+    "teamwork": {
+      "name": "Teamwork",
+      "category": "soft",
+      "aliases": [
+        "collaboration",
+        "team player",
+        "cross-functional collaboration"
+      ]
+    },
+    "leadership": {
+      "name": "Leadership",
+      "category": "soft",
+      "aliases": [
+        "team leadership",
+        "mentoring"
+      ]
+    },
+    "problem_solving": {
+      "name": "Problem Solving",
+      "category": "soft",
+      "aliases": [
+        "analytical thinking",
+        "critical thinking"
+      ]
+    },
+    "stakeholder_management": {
+      "name": "Stakeholder Management",
+      "category": "soft",
+      "aliases": [
+        "client management",
+        "stakeholder communication"
+      ]
+    },
+    "documentation": {
+      "name": "Documentation",
+      "category": "soft",
+      "aliases": [
+        "technical writing",
+        "technical documentation"
+      ]
+    },
+    "artificial_intelligence": {
+      "name": "Artificial Intelligence",
+      "category": "ai_core",
+      "aliases": [
+        "artificial intelligence"
+      ]
+    }
+  }
+}

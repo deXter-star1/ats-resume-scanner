@@ -1,0 +1,813 @@
+{
+  "generated_at": "2026-08-26T06:06:28",
+  "case_count": 56,
+  "elapsed_seconds": 29.59,
+  "skill_extraction": {
+    "mean_precision": 0.998,
+    "mean_recall": 1.0,
+    "mean_f1": 0.9989,
+    "perfect_cases": 55,
+    "total_cases": 56,
+    "most_missed": [],
+    "most_spurious": [
+      [
+        "generative_ai",
+        1
+      ]
+    ],
+    "worst_cases": [
+      {
+        "case_id": "weak_resume_1",
+        "precision": 0.8889,
+        "recall": 1.0,
+        "f1": 0.9412,
+        "missed": [],
+        "spurious": [
+          "generative_ai"
+        ]
+      },
+      {
+        "case_id": "aligned_strong_0a",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "spurious": []
+      },
+      {
+        "case_id": "aligned_strong_0b",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "spurious": []
+      },
+      {
+        "case_id": "aligned_strong_1a",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "spurious": []
+      },
+      {
+        "case_id": "aligned_strong_1b",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "spurious": []
+      }
+    ]
+  },
+  "matching": {
+    "jd_required_precision": 0.9777,
+    "jd_required_recall": 1.0,
+    "match_type_distribution": {
+      "exact": 335,
+      "child": 7,
+      "sibling": 42,
+      "parent": 23,
+      "missing": 74
+    },
+    "adjacent_cases": 8,
+    "adjacent_cases_with_partial_credit": 8,
+    "partial_credit_fire_rate": 1.0
+  },
+  "consistency": {
+    "runs_per_case": 3,
+    "cases_tested": 56,
+    "unstable_cases": 0,
+    "max_spread": 0.0,
+    "deterministic": true,
+    "examples": []
+  },
+  "validity": {
+    "band_means": {
+      "strong": 86.43,
+      "moderate": 55.97,
+      "poor": 41.49
+    },
+    "band_counts": {
+      "strong": 37,
+      "moderate": 11,
+      "poor": 8
+    },
+    "ordering_holds": true,
+    "strong_vs_poor_gap": 44.94,
+    "in_expected_range": 50,
+    "total_cases": 56,
+    "band_accuracy": 0.8929,
+    "out_of_range": [
+      {
+        "case_id": "mismatch_0",
+        "expected_band": "poor",
+        "score": 53.29,
+        "expected_range": [
+          0.0,
+          45.0
+        ],
+        "verdict": "Moderate Match"
+      },
+      {
+        "case_id": "mismatch_2",
+        "expected_band": "poor",
+        "score": 48.93,
+        "expected_range": [
+          0.0,
+          45.0
+        ],
+        "verdict": "Weak Match"
+      },
+      {
+        "case_id": "mismatch_6",
+        "expected_band": "poor",
+        "score": 48.19,
+        "expected_range": [
+          0.0,
+          45.0
+        ],
+        "verdict": "Weak Match"
+      },
+      {
+        "case_id": "underexperienced_0",
+        "expected_band": "moderate",
+        "score": 79.82,
+        "expected_range": [
+          35.0,
+          75.0
+        ],
+        "verdict": "Good Match"
+      },
+      {
+        "case_id": "underexperienced_1",
+        "expected_band": "moderate",
+        "score": 83.09,
+        "expected_range": [
+          35.0,
+          75.0
+        ],
+        "verdict": "Strong Match"
+      },
+      {
+        "case_id": "underexperienced_2",
+        "expected_band": "moderate",
+        "score": 81.07,
+        "expected_range": [
+          35.0,
+          75.0
+        ],
+        "verdict": "Strong Match"
+      }
+    ],
+    "rows": [
+      {
+        "case_id": "aligned_strong_0a",
+        "expected_band": "strong",
+        "overall_score": 88.43,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 72.14,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_0b",
+        "expected_band": "strong",
+        "overall_score": 87.42,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 67.1,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_1a",
+        "expected_band": "strong",
+        "overall_score": 92.68,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 93.38,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_1b",
+        "expected_band": "strong",
+        "overall_score": 91.56,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 92.82,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_2a",
+        "expected_band": "strong",
+        "overall_score": 88.09,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 65.43,
+        "keywords": 66.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_2b",
+        "expected_band": "strong",
+        "overall_score": 89.63,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 73.14,
+        "keywords": 66.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_3a",
+        "expected_band": "strong",
+        "overall_score": 85.03,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 55.13,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_3b",
+        "expected_band": "strong",
+        "overall_score": 84.92,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 54.61,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_4a",
+        "expected_band": "strong",
+        "overall_score": 85.85,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 64.27,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_4b",
+        "expected_band": "strong",
+        "overall_score": 87.5,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 67.51,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_5a",
+        "expected_band": "strong",
+        "overall_score": 86.67,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 58.33,
+        "keywords": 66.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_5b",
+        "expected_band": "strong",
+        "overall_score": 86.01,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 60.06,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_6a",
+        "expected_band": "strong",
+        "overall_score": 85.18,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 55.88,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_6b",
+        "expected_band": "strong",
+        "overall_score": 85.5,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 57.49,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_7a",
+        "expected_band": "strong",
+        "overall_score": 89.2,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 81.0,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_strong_7b",
+        "expected_band": "strong",
+        "overall_score": 86.74,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 73.7,
+        "keywords": 46.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_medium_0",
+        "expected_band": "strong",
+        "overall_score": 85.0,
+        "verdict": "Strong Match",
+        "skills": 93.79,
+        "semantic": 67.4,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_medium_1",
+        "expected_band": "strong",
+        "overall_score": 87.47,
+        "verdict": "Strong Match",
+        "skills": 95.36,
+        "semantic": 86.63,
+        "keywords": 46.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_medium_2",
+        "expected_band": "strong",
+        "overall_score": 78.91,
+        "verdict": "Good Match",
+        "skills": 85.25,
+        "semantic": 54.05,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_medium_3",
+        "expected_band": "strong",
+        "overall_score": 83.69,
+        "verdict": "Strong Match",
+        "skills": 96.53,
+        "semantic": 55.41,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_medium_4",
+        "expected_band": "strong",
+        "overall_score": 83.14,
+        "verdict": "Strong Match",
+        "skills": 94.21,
+        "semantic": 67.24,
+        "keywords": 46.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_medium_5",
+        "expected_band": "strong",
+        "overall_score": 84.8,
+        "verdict": "Strong Match",
+        "skills": 95.08,
+        "semantic": 63.84,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_medium_6",
+        "expected_band": "strong",
+        "overall_score": 81.37,
+        "verdict": "Strong Match",
+        "skills": 90.17,
+        "semantic": 61.48,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "aligned_medium_7",
+        "expected_band": "strong",
+        "overall_score": 84.34,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 56.71,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "adjacent_0",
+        "expected_band": "moderate",
+        "overall_score": 56.77,
+        "verdict": "Moderate Match",
+        "skills": 40.91,
+        "semantic": 32.05,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "adjacent_1",
+        "expected_band": "moderate",
+        "overall_score": 51.63,
+        "verdict": "Moderate Match",
+        "skills": 31.46,
+        "semantic": 30.22,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "adjacent_2",
+        "expected_band": "moderate",
+        "overall_score": 42.0,
+        "verdict": "Weak Match",
+        "skills": 24.79,
+        "semantic": 12.64,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "adjacent_3",
+        "expected_band": "moderate",
+        "overall_score": 42.0,
+        "verdict": "Weak Match",
+        "skills": 18.18,
+        "semantic": 14.73,
+        "keywords": 66.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "adjacent_4",
+        "expected_band": "moderate",
+        "overall_score": 42.0,
+        "verdict": "Weak Match",
+        "skills": 23.14,
+        "semantic": 14.92,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "adjacent_5",
+        "expected_band": "moderate",
+        "overall_score": 42.0,
+        "verdict": "Weak Match",
+        "skills": 26.45,
+        "semantic": 9.6,
+        "keywords": 66.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "adjacent_6",
+        "expected_band": "moderate",
+        "overall_score": 55.15,
+        "verdict": "Moderate Match",
+        "skills": 42.23,
+        "semantic": 16.29,
+        "keywords": 66.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "adjacent_7",
+        "expected_band": "moderate",
+        "overall_score": 40.1,
+        "verdict": "Weak Match",
+        "skills": 10.94,
+        "semantic": 8.58,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "mismatch_0",
+        "expected_band": "poor",
+        "overall_score": 53.29,
+        "verdict": "Moderate Match",
+        "skills": 34.79,
+        "semantic": 26.89,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "mismatch_1",
+        "expected_band": "poor",
+        "overall_score": 33.66,
+        "verdict": "Poor Match",
+        "skills": 1.66,
+        "semantic": 0.0,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "mismatch_2",
+        "expected_band": "poor",
+        "overall_score": 48.93,
+        "verdict": "Weak Match",
+        "skills": 32.07,
+        "semantic": 10.48,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "mismatch_3",
+        "expected_band": "poor",
+        "overall_score": 35.51,
+        "verdict": "Weak Match",
+        "skills": 4.96,
+        "semantic": 2.63,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "mismatch_4",
+        "expected_band": "poor",
+        "overall_score": 41.28,
+        "verdict": "Weak Match",
+        "skills": 14.88,
+        "semantic": 6.67,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "mismatch_5",
+        "expected_band": "poor",
+        "overall_score": 35.98,
+        "verdict": "Weak Match",
+        "skills": 4.96,
+        "semantic": 0.0,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "mismatch_6",
+        "expected_band": "poor",
+        "overall_score": 48.19,
+        "verdict": "Weak Match",
+        "skills": 32.31,
+        "semantic": 6.32,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "mismatch_7",
+        "expected_band": "poor",
+        "overall_score": 35.07,
+        "verdict": "Weak Match",
+        "skills": 5.05,
+        "semantic": 0.25,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "weak_resume_0",
+        "expected_band": "strong",
+        "overall_score": 84.55,
+        "verdict": "Strong Match",
+        "skills": 87.09,
+        "semantic": 83.54,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "weak_resume_1",
+        "expected_band": "strong",
+        "overall_score": 89.76,
+        "verdict": "Strong Match",
+        "skills": 94.39,
+        "semantic": 100.0,
+        "keywords": 46.67,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "weak_resume_2",
+        "expected_band": "strong",
+        "overall_score": 82.73,
+        "verdict": "Strong Match",
+        "skills": 89.3,
+        "semantic": 70.04,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "weak_resume_3",
+        "expected_band": "strong",
+        "overall_score": 85.39,
+        "verdict": "Strong Match",
+        "skills": 90.74,
+        "semantic": 80.44,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "messy_format_0",
+        "expected_band": "strong",
+        "overall_score": 89.97,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 79.84,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "messy_format_1",
+        "expected_band": "strong",
+        "overall_score": 91.65,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 93.27,
+        "keywords": 53.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "messy_format_2",
+        "expected_band": "strong",
+        "overall_score": 89.75,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 68.76,
+        "keywords": 73.33,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "messy_format_3",
+        "expected_band": "strong",
+        "overall_score": 86.2,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 61.0,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "underexperienced_0",
+        "expected_band": "moderate",
+        "overall_score": 79.82,
+        "verdict": "Good Match",
+        "skills": 100.0,
+        "semantic": 69.33,
+        "keywords": 53.33,
+        "experience": 53.03,
+        "education": 100.0
+      },
+      {
+        "case_id": "underexperienced_1",
+        "expected_band": "moderate",
+        "overall_score": 83.09,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 90.7,
+        "keywords": 46.67,
+        "experience": 53.03,
+        "education": 100.0
+      },
+      {
+        "case_id": "underexperienced_2",
+        "expected_band": "moderate",
+        "overall_score": 81.07,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 70.6,
+        "keywords": 60.0,
+        "experience": 53.03,
+        "education": 100.0
+      },
+      {
+        "case_id": "fresher_entry_0",
+        "expected_band": "strong",
+        "overall_score": 81.19,
+        "verdict": "Strong Match",
+        "skills": 92.06,
+        "semantic": 68.09,
+        "keywords": 53.33,
+        "experience": 85.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "fresher_entry_1",
+        "expected_band": "strong",
+        "overall_score": 86.56,
+        "verdict": "Strong Match",
+        "skills": 96.58,
+        "semantic": 95.91,
+        "keywords": 40.0,
+        "experience": 85.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "fresher_entry_2",
+        "expected_band": "strong",
+        "overall_score": 81.04,
+        "verdict": "Strong Match",
+        "skills": 95.08,
+        "semantic": 61.31,
+        "keywords": 53.33,
+        "experience": 85.0,
+        "education": 100.0
+      },
+      {
+        "case_id": "education_gap_0",
+        "expected_band": "strong",
+        "overall_score": 87.37,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 86.86,
+        "keywords": 60.0,
+        "experience": 100.0,
+        "education": 60.0
+      },
+      {
+        "case_id": "education_gap_1",
+        "expected_band": "strong",
+        "overall_score": 92.64,
+        "verdict": "Strong Match",
+        "skills": 100.0,
+        "semantic": 88.2,
+        "keywords": 66.67,
+        "experience": 100.0,
+        "education": 100.0
+      }
+    ]
+  },
+  "recommendations": {
+    "mean_recommendations_per_case": 2.09,
+    "min_recommendations": 1,
+    "max_recommendations": 6,
+    "cases_with_no_recommendations": 0,
+    "total_recommendations": 117,
+    "grounded_rate": 0.9487,
+    "specific_rate": 0.9231,
+    "with_example_rate": 0.8632,
+    "category_distribution": {
+      "keywords": 56,
+      "skills": 45,
+      "quality": 12,
+      "experience": 3,
+      "education": 1
+    }
+  },
+  "quality_separation": {
+    "quality_means_by_expected_band": {
+      "high": 96.62,
+      "medium": 96.16,
+      "low": 87.35
+    },
+    "counts": {
+      "high": 40,
+      "medium": 12,
+      "low": 4
+    },
+    "high_beats_low": true,
+    "high_low_gap": 9.27
+  }
+}

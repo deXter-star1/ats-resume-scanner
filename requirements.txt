@@ -1,0 +1,34 @@
+# ---- core (required) -----------------------------------------------------
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+# SQLAlchemy intentionally not used: stdlib sqlite3 covers this schema
+
+# parsing
+pdfplumber==0.11.5
+pypdf==5.1.0
+python-docx==1.1.2
+
+# scoring / semantic layer (TF-IDF+SVD fallback backend)
+scikit-learn==1.6.0
+numpy==2.2.1
+rapidfuzz==3.11.0
+textstat==0.7.4
+
+# test client for tests/smoke_api.py (starlette.testclient requires it)
+httpx==0.28.1
+
+# ---- optional: stronger embedding backend --------------------------------
+# ~2GB download (torch). The system auto-detects it and falls back to
+# TF-IDF+SVD if absent, so install this ONLY if bandwidth allows.
+# sentence-transformers==3.3.1
+
+# ---- optional: LLM-written recommendations -------------------------------
+# Without a key, the recommender uses its deterministic rule-based path.
+# google-generativeai==0.8.3
+python-dotenv==1.0.1
+
+# ---- optional: person-name NER -------------------------------------------
+# python -m spacy download en_core_web_sm
+# spacy==3.8.3

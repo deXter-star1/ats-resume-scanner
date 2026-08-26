@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS Resume Scanner</title>
+<style>
+:root{
+  --ink:#16202B;
+  --ink-soft:#4A5A6A;
+  --ink-faint:#8496A6;
+  --ground:#E9ECF0;
+  --panel:#FFFFFF;
+  --rule:#C9D2DB;
+  --rule-soft:#E2E7ED;
+  --instrument:#1E5F8C;
+  --pass:#2F7A5A;
+  --partial:#B8791F;
+  --miss:#A33A3A;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ground);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+
+/* ---------- masthead ---------- */
+.masthead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.masthead h1{font-size:19px;font-weight:650;letter-spacing:-.01em;margin:0}
+.masthead .sub{font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  text-transform:uppercase;letter-spacing:.09em}
+.masthead .status{margin-left:auto;font-family:var(--mono);font-size:11px;
+  color:var(--ink-soft);display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink-faint)}
+.dot.live{background:var(--pass)}
+
+/* ---------- layout ---------- */
+.cols{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+.panel{background:var(--panel);border:1px solid var(--rule);padding:18px}
+.panel + .panel{margin-top:16px}
+.panel h2{font-family:var(--mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);
+  margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule-soft)}
+
+/* ---------- input ---------- */
+.drop{border:1.5px dashed var(--rule);padding:26px 16px;text-align:center;
+  cursor:pointer;transition:border-color .15s,background .15s;background:#FBFCFD}
+.drop:hover,.drop:focus-visible{border-color:var(--instrument);background:#F4F8FB;outline:none}
+.drop.over{border-color:var(--instrument);background:#EAF2F8}
+.drop.loaded{border-style:solid;border-color:var(--pass);background:#F2F8F5;text-align:left}
+.drop .big{font-size:14px;font-weight:550}
+.drop .hint{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:5px}
+.drop .fname{font-family:var(--mono);font-size:12px;color:var(--pass);
+  word-break:break-all;font-weight:600}
+textarea{width:100%;min-height:210px;padding:11px;border:1px solid var(--rule);
+  font-family:var(--mono);font-size:12px;line-height:1.55;resize:vertical;
+  background:#FBFCFD;color:var(--ink)}
+textarea:focus{outline:2px solid var(--instrument);outline-offset:-1px;background:#fff}
+.field-label{font-family:var(--mono);font-size:11px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--ink-soft);margin:16px 0 6px;display:block}
+button.run{width:100%;margin-top:16px;padding:13px;background:var(--ink);color:#fff;
+  border:none;font-family:var(--mono);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;cursor:pointer;transition:background .15s}
+button.run:hover:not(:disabled){background:var(--instrument)}
+button.run:disabled{background:var(--ink-faint);cursor:not-allowed}
+button.run:focus-visible{outline:2px solid var(--instrument);outline-offset:2px}
+.linkbtn{background:none;border:none;padding:0;font-family:var(--mono);font-size:11px;
+  color:var(--instrument);cursor:pointer;text-decoration:underline}
+
+/* ---------- score rail (signature) ---------- */
+.verdict{font-size:23px;font-weight:650;letter-spacing:-.015em;margin:0 0 3px}
+.verdict-sub{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-bottom:26px}
+.rail-wrap{padding:0 2px;margin-bottom:8px}
+.rail{position:relative;height:12px;background:linear-gradient(90deg,
+  #F0E4E4 0%,#F0E4E4 35%,#F5EDDF 35%,#F5EDDF 65%,#E6F0EA 65%,#E6F0EA 100%);
+  border:1px solid var(--rule)}
+.tick{position:absolute;top:-1px;bottom:-1px;width:1px;background:var(--ink-soft);opacity:.5}
+.tick-labels{position:relative;height:30px;margin-top:5px}
+.tick-label{position:absolute;transform:translateX(-50%);text-align:center;
+  font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);line-height:1.25}
+.tick-label b{display:block;color:var(--ink-soft);font-weight:600;font-size:10px}
+.needle{position:absolute;top:-9px;bottom:-9px;width:2.5px;background:var(--ink);
+  transform:translateX(-50%);transition:left .55s cubic-bezier(.22,1,.36,1)}
+.needle::after{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);
+  border-left:5px solid transparent;border-right:5px solid transparent;
+  border-top:6px solid var(--ink)}
+.score-readout{font-family:var(--mono);font-size:44px;font-weight:600;
+  letter-spacing:-.02em;line-height:1}
+.score-readout span{font-size:16px;color:var(--ink-faint);font-weight:400}
+
+/* ---------- breakdown ---------- */
+.comp{margin-bottom:15px}
+.comp-head{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+.comp-name{font-size:13px;font-weight:550}
+.comp-weight{font-family:var(--mono);font-size:10px;color:var(--ink-faint)}
+.comp-val{margin-left:auto;font-family:var(--mono);font-size:14px;font-weight:600}
+.bar{height:6px;background:var(--rule-soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--instrument);width:0;
+  transition:width .6s cubic-bezier(.22,1,.36,1)}
+.comp-why{font-size:12px;color:var(--ink-soft);margin-top:6px;line-height:1.45}
+.gate{border-left:3px solid var(--miss);padding-left:11px;background:#FCF6F6;
+  padding-top:9px;padding-bottom:9px;margin-bottom:15px}
+.gate .comp-name{color:var(--miss)}
+
+/* ---------- chips ---------- */
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.chip{font-family:var(--mono);font-size:11px;padding:4px 8px;border:1px solid;
+  display:inline-flex;align-items:center;gap:6px;cursor:default}
+.chip b{font-weight:600}
+.chip .cr{opacity:.65;font-size:10px}
+.chip.ok{color:var(--pass);border-color:#B8D6C6;background:#F2F8F5}
+.chip.part{color:var(--partial);border-color:#E3D0AC;background:#FBF7EF}
+.chip.no{color:var(--miss);border-color:#DFBFBF;background:#FBF4F4}
+.chip.req::before{content:"REQ";font-size:8.5px;letter-spacing:.06em;opacity:.75}
+.chip.pref::before{content:"PREF";font-size:8.5px;letter-spacing:.06em;opacity:.55}
+.sub-h{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;
+  letter-spacing:.09em;color:var(--ink-faint);margin:0 0 7px}
+
+/* ---------- recs ---------- */
+.rec{border-left:3px solid var(--rule);padding:2px 0 2px 12px;margin-bottom:15px}
+.rec.high{border-left-color:var(--miss)}
+.rec.medium{border-left-color:var(--partial)}
+.rec.low{border-left-color:var(--ink-faint)}
+.rec-meta{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;
+  letter-spacing:.09em;color:var(--ink-faint);margin-bottom:4px}
+.rec-issue{font-size:13px;font-weight:600;margin-bottom:4px}
+.rec-action{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+.rec-ex{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);
+  background:#F6F8FA;border:1px solid var(--rule-soft);padding:7px 9px;margin-top:7px}
+
+/* ---------- misc ---------- */
+.assess{font-size:13.5px;line-height:1.6;color:var(--ink);
+  border-left:3px solid var(--instrument);padding-left:13px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.qcell{border:1px solid var(--rule-soft);padding:10px}
+.qcell .n{font-family:var(--mono);font-size:20px;font-weight:600}
+.qcell .l{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--ink-faint);margin-top:2px}
+.catrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.catrow .nm{font-size:13px;min-width:0;flex:1}
+.catbar{width:88px;height:5px;background:var(--rule-soft)}
+.catbar i{display:block;height:100%;background:var(--ink-soft)}
+.catrow .pc{font-family:var(--mono);font-size:11px;color:var(--ink-soft);width:36px;text-align:right}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{font-size:12.5px;color:var(--ink-soft);padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);line-height:1.45}
+ul.plain li:last-child{border-bottom:none}
+.empty{border:1px dashed var(--rule);padding:44px 22px;text-align:center;background:var(--panel)}
+.empty p{font-size:13.5px;color:var(--ink-soft);margin:0 0 4px}
+.empty .m{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.err{border-left:3px solid var(--miss);background:#FBF4F4;padding:11px 13px;margin-bottom:16px}
+.err b{display:block;font-size:13px;margin-bottom:3px}
+.err span{font-size:12.5px;color:var(--ink-soft)}
+.warn{font-family:var(--mono);font-size:11px;color:var(--partial);
+  border:1px solid #E3D0AC;background:#FBF7EF;padding:8px 10px;margin-bottom:14px}
+.spinner{display:inline-block;width:11px;height:11px;border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;
+  vertical-align:-1px;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.histrow{display:flex;align-items:baseline;gap:10px;padding:7px 0;
+  border-bottom:1px solid var(--rule-soft);font-size:12.5px}
+.histrow:last-child{border-bottom:none}
+.histrow .hs{font-family:var(--mono);font-weight:600;width:44px}
+.histrow .hv{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-left:auto}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <h1>ATS Resume Scanner</h1>
+    <span class="sub">Screening simulator</span>
+    <span class="status"><span class="dot" id="dot"></span><span id="statusTxt">connecting</span></span>
+  </header>
+
+  <div class="cols">
+
+    <!-- ================= INPUT ================= -->
+    <div>
+      <div class="panel">
+        <h2>Inputs</h2>
+
+        <div class="drop" id="drop" tabindex="0" role="button"
+             aria-label="Choose a resume file or drop one here">
+          <div class="big" id="dropMain">Drop your resume here</div>
+          <div class="hint" id="dropHint">or click to choose &middot; PDF, DOCX, TXT</div>
+        </div>
+        <input type="file" id="file" accept=".pdf,.docx,.txt,.md" hidden>
+
+        <label class="field-label" for="jd">Job description</label>
+        <textarea id="jd" placeholder="Paste the full job posting, including the requirements and nice-to-have sections."></textarea>
+        <button class="linkbtn" id="sampleBtn" type="button" style="margin-top:7px">Load a sample posting</button>
+
+        <button class="run" id="run" disabled>Score this resume</button>
+      </div>
+
+      <div class="panel" id="histPanel" hidden>
+        <h2>Recent scans</h2>
+        <div id="hist"></div>
+      </div>
+    </div>
+
+    <!-- ================= REPORT ================= -->
+    <div id="out">
+      <div class="empty">
+        <p>No scan yet.</p>
+        <div class="m">Add a resume and a job description, then score.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const API = "";
+const $ = (id) => document.getElementById(id);
+let chosenFile = null;
+
+/* ---------------- health ---------------- */
+fetch(API + "/api/health").then(r => r.json()).then(h => {
+  $("dot").classList.add("live");
+  $("statusTxt").textContent = h.taxonomy_skills + " skills \u00b7 " + h.semantic_backend;
+}).catch(() => { $("statusTxt").textContent = "server unreachable"; });
+
+/* ---------------- file input ---------------- */
+const drop = $("drop");
+drop.addEventListener("click", () => $("file").click());
+drop.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); }
+});
+["dragenter","dragover"].forEach(ev =>
+  drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev =>
+  drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => {
+  if (e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]);
+});
+$("file").addEventListener("change", e => {
+  if (e.target.files.length) setFile(e.target.files[0]);
+});
+
+function setFile(f) {
+  const ok = /\.(pdf|docx|txt|md)$/i.test(f.name);
+  if (!ok) {
+    drop.classList.remove("loaded");
+    $("dropMain").textContent = "That file type will not parse";
+    $("dropHint").textContent = "Use PDF, DOCX or TXT";
+    chosenFile = null; refresh(); return;
+  }
+  chosenFile = f;
+  drop.classList.add("loaded");
+  $("dropMain").innerHTML = '<span class="fname">' + esc(f.name) + "</span>";
+  $("dropHint").textContent = Math.round(f.size / 1024) + " KB \u00b7 click to replace";
+  refresh();
+}
+
+$("jd").addEventListener("input", refresh);
+function refresh() {
+  $("run").disabled = !(chosenFile && $("jd").value.trim().length >= 20);
+}
+
+$("sampleBtn").addEventListener("click", () => {
+  $("jd").value = SAMPLE_JD; refresh(); $("jd").focus();
+});
+
+/* ---------------- run ---------------- */
+$("run").addEventListener("click", async () => {
+  const btn = $("run");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Scoring';
+
+  const fd = new FormData();
+  fd.append("file", chosenFile);
+  fd.append("jd_text", $("jd").value);
+  fd.append("save", "true");
+
+  try {
+    const res = await fetch(API + "/api/ats/score", { method: "POST", body: fd });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.detail || ("Request failed with status " + res.status));
+    render(body);
+    loadHistory();
+  } catch (err) {
+    $("out").innerHTML =
+      '<div class="err"><b>That scan did not complete</b><span>' +
+      esc(err.message) + "</span></div>";
+  } finally {
+    btn.textContent = "Score this resume";
+    refresh();
+  }
+});
+
+/* ---------------- render ---------------- */
+function render(env) {
+  const r = env.report;
+  const q = r.quality;
+  let h = "";
+
+  if (env.warnings && env.warnings.length) {
+    h += env.warnings.map(w => '<div class="warn">' + esc(w) + "</div>").join("");
+  }
+
+  /* --- score rail --- */
+  const cuts = [
+    { at: 35, label: "Weak" },
+    { at: 50, label: "Moderate" },
+    { at: 65, label: "Good" },
+    { at: 80, label: "Strong" }
+  ];
+  h += '<div class="panel"><h2>Overall result</h2>';
+  h += '<div class="verdict">' + esc(r.verdict) + "</div>";
+  h += '<div class="verdict-sub">' + esc(r.overall_assessment.split(".")[0]) + ".</div>";
+  h += '<div class="score-readout">' + r.overall_score.toFixed(1) +
+       "<span> / 100</span></div>";
+  h += '<div class="rail-wrap" style="margin-top:22px"><div class="rail">';
+  cuts.forEach(c => { h += '<div class="tick" style="left:' + c.at + '%"></div>'; });
+  h += '<div class="needle" id="needle" style="left:0%"></div>';
+  h += "</div>";
+  h += '<div class="tick-labels">';
+  cuts.forEach(c => {
+    h += '<div class="tick-label" style="left:' + c.at + '%"><b>' + c.at +
+         "</b>" + c.label + "</div>";
+  });
+  h += "</div></div>";
+  h += '<div style="font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)">' +
+       "Marks show the verdict cut-offs this report uses.</div>";
+  h += "</div>";
+
+  /* --- breakdown --- */
+  h += '<div class="panel"><h2>How that score was reached</h2>';
+  r.score_breakdown.forEach(c => {
+    const gate = c.name === "Domain Relevance Gate";
+    h += '<div class="comp' + (gate ? " gate" : "") + '">';
+    h += '<div class="comp-head"><span class="comp-name">' + esc(c.name) + "</span>";
+    if (!gate) h += '<span class="comp-weight">weight ' + (c.weight * 100).toFixed(0) + "%</span>";
+    h += '<span class="comp-val">' + c.raw_score.toFixed(1) + "</span></div>";
+    if (!gate) h += '<div class="bar"><i data-w="' + c.raw_score + '"></i></div>';
+    h += '<div class="comp-why">' + esc(c.explanation) + "</div></div>";
+  });
+  h += "</div>";
+
+  /* --- skills --- */
+  h += '<div class="panel"><h2>Skills</h2>';
+  h += chipBlock("Matched", r.matched_skills, "ok");
+  h += chipBlock("Partially matched", r.partially_matched_skills, "part");
+  h += chipBlock("Missing", r.missing_skills, "no");
+  if (r.missing_keywords.length) {
+    h += '<div class="sub-h">Keywords not found in the resume</div>';
+    h += '<div class="chipset">' + r.missing_keywords.slice(0, 18)
+         .map(k => '<span class="chip no">' + esc(k) + "</span>").join("") + "</div>";
+  }
+  h += "</div>";
+
+  /* --- recommendations --- */
+  if (r.recommendations.length) {
+    h += '<div class="panel"><h2>What to change</h2>';
+    r.recommendations.forEach(x => {
+      h += '<div class="rec ' + esc(x.priority) + '">';
+      h += '<div class="rec-meta">' + esc(x.priority) + " \u00b7 " + esc(x.category) + "</div>";
+      h += '<div class="rec-issue">' + esc(x.issue) + "</div>";
+      h += '<div class="rec-action">' + esc(x.action) + "</div>";
+      if (x.example) h += '<div class="rec-ex">' + esc(x.example) + "</div>";
+      h += "</div>";
+    });
+    h += "</div>";
+  }
+
+  /* --- quality --- */
+  h += '<div class="panel"><h2>Resume quality, judged on its own</h2>';
+  h += '<div class="qgrid">';
+  [["Overall", q.overall], ["Structure", q.structure_score], ["Language", q.grammar_score],
+   ["Readability", q.readability_score], ["Formatting", q.formatting_score]]
+    .forEach(([l, v]) => {
+      h += '<div class="qcell"><div class="n">' + Number(v).toFixed(0) +
+           '</div><div class="l">' + l + "</div></div>";
+    });
+  h += "</div>";
+  if (q.issues.length) {
+    h += '<div class="sub-h" style="margin-top:16px">Issues found</div><ul class="plain">' +
+         q.issues.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul>";
+  }
+  if (q.strengths.length) {
+    h += '<div class="sub-h" style="margin-top:16px">Working well</div><ul class="plain">' +
+         q.strengths.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul>";
+  }
+  h += "</div>";
+
+  /* --- categories + assessment --- */
+  if (r.job_categories.length) {
+    h += '<div class="panel"><h2>Roles this resume reads like</h2>';
+    r.job_categories.forEach(c => {
+      h += '<div class="catrow"><span class="nm">' + esc(c.category) + "</span>";
+      h += '<span class="catbar"><i style="width:' + (c.confidence * 100).toFixed(0) +
+           '%"></i></span>';
+      h += '<span class="pc">' + (c.confidence * 100).toFixed(0) + "%</span></div>";
+    });
+    h += "</div>";
+  }
+
+  h += '<div class="panel"><h2>Summary</h2><div class="assess">' +
+       esc(r.overall_assessment) + "</div></div>";
+
+  $("out").innerHTML = h;
+
+  // animate after paint
+  requestAnimationFrame(() => {
+    const n = $("needle");
+    if (n) n.style.left = Math.max(0, Math.min(100, r.overall_score)) + "%";
+    document.querySelectorAll(".bar i").forEach(b => {
+      b.style.width = Math.max(0, Math.min(100, parseFloat(b.dataset.w))) + "%";
+    });
+  });
+  $("out").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function chipBlock(title, items, cls) {
+  if (!items.length) return "";
+  let h = '<div class="sub-h">' + title + " (" + items.length + ")</div><div class=\"chipset\">";
+  items.forEach(s => {
+    const imp = s.importance === "required" ? "req" : "pref";
+    h += '<span class="chip ' + cls + " " + imp + '" title="' +
+         esc(s.note || "") + '"><b>' + esc(s.name || s.display) + "</b>";
+    if (cls === "part") h += '<span class="cr">' + s.credit.toFixed(2) + "</span>";
+    h += "</span>";
+  });
+  return h + "</div>";
+}
+
+/* ---------------- history ---------------- */
+async function loadHistory() {
+  try {
+    const res = await fetch(API + "/api/history?limit=8");
+    const d = await res.json();
+    if (!d.items.length) return;
+    $("histPanel").hidden = false;
+    $("hist").innerHTML = d.items.map(it =>
+      '<div class="histrow"><span class="hs">' + it.overall_score.toFixed(0) + "</span>" +
+      "<span>" + esc(it.jd_title || "Untitled role") + "</span>" +
+      '<span class="hv">' + esc(it.verdict || "") + "</span></div>"
+    ).join("");
+  } catch (e) { /* history is optional */ }
+}
+loadHistory();
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g,
+    c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+const SAMPLE_JD = `AI/ML Engineer - Fresher
+Hinjewadi, Pune | Full-time
+
+What You'll Do
+- Build and ship production ML services using Python and FastAPI
+- Design retrieval pipelines over vector stores for internal knowledge search
+- Work with stakeholders across compliance and product to scale deployments
+
+Required Qualifications
+- Bachelor's degree in Computer Science, Engineering or equivalent
+- 0-1 years of experience; freshers welcome
+- Strong proficiency in Python and SQL
+- Hands-on experience with PyTorch or TensorFlow
+- Solid understanding of machine learning fundamentals and model evaluation
+- Must have experience with Docker and REST API design
+
+Nice to Have
+- Familiarity with Kubernetes and AWS
+- Exposure to LangChain or LlamaIndex
+- Experience with Kafka is a plus
+- Knowledge of PostgreSQL preferred`;
+</script>
+</body>
+</html>

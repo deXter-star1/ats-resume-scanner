@@ -1,0 +1,44 @@
+ALEX RIVERA
+AI/ML Engineer
+alex.rivera@example.com | +91 90000 00000 | Pune, MH, India
+linkedin.com/in/alex-rivera | github.com/alexrivera
+
+SUMMARY
+Final-year Electronics and Telecommunication Engineering student building and
+deploying AI systems. Led projects across three teams.
+
+TECHNICAL SKILLS
+Languages: Python, SQL, JavaScript, C
+ML/AI: PyTorch, scikit-learn, LangChain, ChromaDB, RAG, prompt engineering
+Backend: FastAPI, Streamlit, REST APIs
+Tools: Docker, Git, SQLite, Postman
+
+EXPERIENCE
+AI/ML Intern | Payplex Technologies | Jan 2025 - Aug 2025
+- Built a multi-agent support triage system with custom agent orchestration
+- Evaluated on 50 real tickets achieving 74% routing accuracy
+- Reduced manual triage time by 40%
+
+Freelance Developer, KC Food Park | Jun 2024 - Dec 2024
+- Deployed a costume inventory manager used daily in production
+
+EDUCATION
+Bachelor of Engineering in Electronics and Telecommunication
+Ajeenkya DY Patil School of Engineering, Pune | 2022 - 2026
+CGPA: 7.8
+
+PROJECTS
+AI Support Triage | github.com/alexrivera/triage
+Five-node custom agent graph with ChromaDB retrieval and Groq inference.
+Achieved 74% routing accuracy on the Bitext dataset.
+
+Costume Shop Manager
+Gemini Vision + SQLite + Streamlit app in daily production use.
+
+CERTIFICATIONS
+- Introduction to AI (Google, via Coursera), Jun 2026
+- Aspire Leaders Program (Aspire Institute), Aug 2025
+
+ACHIEVEMENTS
+- Founded a campus content-creator initiative
+- Finalist, Odoo Hackathon 2026
