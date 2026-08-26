@@ -19,7 +19,9 @@ from __future__ import annotations
 
 import os
 
-from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
+import uuid
+
+from fastapi import APIRouter, Cookie, File, Form, HTTPException, Query, Response, UploadFile
 
 from ..core.ingestion import SUPPORTED, ingest_bytes
 from ..core.jd_parser import parse_jd
@@ -39,7 +41,28 @@ from .schemas import (
 router = APIRouter(prefix="/api")
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024          # 5 MB
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+SESSION_COOKIE = "ats_sid"
+SESSION_MAX_AGE = 60 * 60 * 24 * 30         # 30 days
+
+
+def _session(response: Response, ats_sid: str | None) -> str:
+    """
+    Return this visitor's session id, minting one if absent.
+
+    Analysis history is scoped to this value. The tool is reachable on a public
+    URL, and without scoping every visitor would see every other visitor's scans
+    -- candidate names, scores and job titles. The id is an opaque UUID: it
+    identifies a browser, not a person, and carries no personal data.
+    """
+    if ats_sid:
+        return ats_sid
+    new_id = str(uuid.uuid4())
+    response.set_cookie(
+        SESSION_COOKIE, new_id,
+        max_age=SESSION_MAX_AGE, httponly=True, samesite="lax",
+    )
+    return new_id
 
 
 # --------------------------------------------------------------------------
@@ -147,14 +170,17 @@ def analyze_jd(payload: JDAnalyzeRequest) -> dict:
 
 @router.post("/ats/score", response_model=AnalysisEnvelope, tags=["scoring"])
 async def ats_score(
+    response: Response,
     file: UploadFile = File(...),
     # Form, not Query: a real job description is 2-6KB and would exceed the
     # practical URL length limit as a query string.
     jd_text: str = Form(..., min_length=20, description="Job description text."),
     use_llm: bool = Form(False),
     save: bool = Form(True),
+    ats_sid: str | None = Cookie(default=None),
 ) -> AnalysisEnvelope:
     """Full ATS analysis: upload a resume file, supply a JD, get the report."""
+    session_id = _session(response, ats_sid)
     data = await _read_upload(file)
 
     try:
@@ -164,7 +190,8 @@ async def ats_score(
 
     analysis_id = None
     if save:
-        analysis_id = store.save_analysis(result, resume_filename=file.filename)
+        analysis_id = store.save_analysis(
+            result, resume_filename=file.filename, session_id=session_id)
 
     return AnalysisEnvelope(
         analysis_id=analysis_id or result.report.analysis_id,
@@ -175,13 +202,19 @@ async def ats_score(
 
 
 @router.post("/ats/score-text", response_model=AnalysisEnvelope, tags=["scoring"])
-def ats_score_text(payload: TextScoreRequest) -> AnalysisEnvelope:
+def ats_score_text(
+    payload: TextScoreRequest,
+    response: Response,
+    ats_sid: str | None = Cookie(default=None),
+) -> AnalysisEnvelope:
     """Same analysis from raw text. Avoids multipart when integrating."""
+    session_id = _session(response, ats_sid)
     result = analyze_text(payload.resume_text, payload.jd_text, use_llm=payload.use_llm)
 
     analysis_id = None
     if payload.save:
-        analysis_id = store.save_analysis(result, resume_filename=None)
+        analysis_id = store.save_analysis(
+            result, resume_filename=None, session_id=session_id)
 
     return AnalysisEnvelope(
         analysis_id=analysis_id or result.report.analysis_id,
@@ -236,29 +269,42 @@ def recommendations(payload: TextScoreRequest) -> dict:
 
 @router.get("/history", response_model=HistoryResponse, tags=["history"])
 def history(
+    response: Response,
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
     candidate_email: str | None = Query(None),
     min_score: float | None = Query(None, ge=0, le=100),
+    ats_sid: str | None = Cookie(default=None),
 ) -> HistoryResponse:
+    """History for this browser session only."""
+    session_id = _session(response, ats_sid)
     data = store.list_analyses(
         limit=limit, offset=offset,
         candidate_email=candidate_email, min_score=min_score,
+        session_id=session_id,
     )
     return HistoryResponse(**data)
 
 
 @router.get("/history/{analysis_id}", tags=["history"])
-def history_detail(analysis_id: str) -> dict:
-    record = store.get_analysis(analysis_id)
+def history_detail(
+    analysis_id: str,
+    response: Response,
+    ats_sid: str | None = Cookie(default=None),
+) -> dict:
+    record = store.get_analysis(analysis_id, session_id=_session(response, ats_sid))
     if record is None:
         raise HTTPException(status_code=404, detail="Analysis not found.")
     return record
 
 
 @router.delete("/history/{analysis_id}", tags=["history"])
-def history_delete(analysis_id: str) -> dict:
-    if not store.delete_analysis(analysis_id):
+def history_delete(
+    analysis_id: str,
+    response: Response,
+    ats_sid: str | None = Cookie(default=None),
+) -> dict:
+    if not store.delete_analysis(analysis_id, session_id=_session(response, ats_sid)):
         raise HTTPException(status_code=404, detail="Analysis not found.")
     return {"deleted": True, "analysis_id": analysis_id}
 

@@ -183,6 +183,20 @@ def main() -> int:
         r = client.get(f"/api/history/{analysis_id}")
         check("deleted analysis returns 404", r.status_code == 404, str(r.status_code))
 
+    print("\n--- session isolation ---")
+    # A second client is a second browser: it must not see the first one's scans.
+    other = TestClient(app)
+    ro = other.get("/api/history")
+    check("new visitor sees an empty history", ro.status_code == 200
+          and ro.json()["total"] == 0, f"total={ro.json().get('total')}")
+
+    ro2 = other.post("/api/ats/score-text",
+                     json={"resume_text": RESUME, "jd_text": JD, "save": True})
+    other_id = ro2.json()["analysis_id"]
+    rx = client.get(f"/api/history/{other_id}")
+    check("cannot read another session's analysis", rx.status_code == 404,
+          str(rx.status_code))
+
     r = client.get("/api/history/does-not-exist")
     check("unknown id returns 404", r.status_code == 404, str(r.status_code))
 

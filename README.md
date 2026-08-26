@@ -25,10 +25,11 @@ python tests/smoke_api.py            # 37 checks
 uvicorn app.api.main:app --reload
 ```
 
-Then open **http://127.0.0.1:8000** for the web interface, or **http://127.0.0.1:8000/docs** for the API reference. Those addresses are local to whichever machine is running the server — to try the tool without installing anything, use the live demo linked at the top.
-
 Then open **http://127.0.0.1:8000** for the web interface, or
 **http://127.0.0.1:8000/docs** for the interactive API reference.
+
+Those two addresses are local to whichever machine is running the server. To try
+the tool without installing anything, use the live demo linked at the top.
 
 Or run everything with `./run.sh` (macOS/Linux).
 
@@ -178,8 +179,9 @@ and the cap appears as a visible line in the breakdown.
 
 ## Deploying
 
-The repo includes `render.yaml` for one-click deployment on Render's free tier.
-Point Render at the repository and it picks up the config automatically.
+Deployed at https://ats-resume-scanner-mhgx.onrender.com via the included
+`render.yaml`. Point Render at this repository (New -> Blueprint) and it picks up
+the config automatically.
 
 Two caveats on the free tier: instances sleep after ~15 minutes of inactivity and
 take roughly 50 seconds to wake, and the filesystem is ephemeral, so `ATS_DB_PATH`

@@ -32,6 +32,7 @@ _LOCAL = threading.local()
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS analyses (
     id                  TEXT PRIMARY KEY,
+    session_id          TEXT,
     created_at          TEXT NOT NULL,
     resume_filename     TEXT,
     candidate_name      TEXT,
@@ -55,6 +56,7 @@ CREATE TABLE IF NOT EXISTS analyses (
 CREATE INDEX IF NOT EXISTS idx_analyses_created  ON analyses(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_analyses_score    ON analyses(overall_score DESC);
 CREATE INDEX IF NOT EXISTS idx_analyses_email    ON analyses(candidate_email);
+CREATE INDEX IF NOT EXISTS idx_analyses_session  ON analyses(session_id);
 
 CREATE TABLE IF NOT EXISTS skill_matches (
     analysis_id   TEXT NOT NULL,
@@ -125,7 +127,8 @@ def reset_db(db_path: Path | str | None = None) -> None:
 # --------------------------------------------------------------------------
 
 def save_analysis(result, resume_filename: str | None = None,
-                  db_path: Path | str | None = None) -> str:
+                  db_path: Path | str | None = None,
+                  session_id: str | None = None) -> str:
     """Persist an AnalysisResult. Returns the analysis id."""
     report = result.report
     resume = result.resume
@@ -138,14 +141,16 @@ def save_analysis(result, resume_filename: str | None = None,
         conn.execute(
             """
             INSERT OR REPLACE INTO analyses (
-                id, created_at, resume_filename, candidate_name, candidate_email,
-                jd_title, overall_score, verdict, skills_score, experience_score,
-                education_score, keyword_score, semantic_score, quality_score,
-                top_category, semantic_backend, report_json, resume_json, jd_json
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                id, session_id, created_at, resume_filename, candidate_name,
+                candidate_email, jd_title, overall_score, verdict, skills_score,
+                experience_score, education_score, keyword_score, semantic_score,
+                quality_score, top_category, semantic_backend, report_json,
+                resume_json, jd_json
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """,
             (
                 analysis_id,
+                session_id,
                 report.created_at,
                 resume_filename,
                 resume.contact.name,
@@ -183,9 +188,16 @@ def save_analysis(result, resume_filename: str | None = None,
     return analysis_id
 
 
-def delete_analysis(analysis_id: str, db_path: Path | str | None = None) -> bool:
+def delete_analysis(analysis_id: str, db_path: Path | str | None = None,
+                    session_id: str | None = None) -> bool:
     with transaction(db_path) as conn:
-        cur = conn.execute("DELETE FROM analyses WHERE id = ?", (analysis_id,))
+        if session_id:
+            cur = conn.execute(
+                "DELETE FROM analyses WHERE id = ? AND session_id = ?",
+                (analysis_id, session_id),
+            )
+        else:
+            cur = conn.execute("DELETE FROM analyses WHERE id = ?", (analysis_id,))
         conn.execute("DELETE FROM skill_matches WHERE analysis_id = ?", (analysis_id,))
         return cur.rowcount > 0
 
@@ -201,12 +213,24 @@ SUMMARY_COLUMNS = (
 )
 
 
-def get_analysis(analysis_id: str, db_path: Path | str | None = None) -> dict[str, Any] | None:
+def get_analysis(analysis_id: str, db_path: Path | str | None = None,
+                 session_id: str | None = None) -> dict[str, Any] | None:
+    """
+    Fetch one analysis. When session_id is supplied the lookup is scoped to it,
+    so knowing another visitor's analysis id is not enough to read their report.
+    """
     conn = _connect(db_path)
-    row = conn.execute(
-        "SELECT report_json, resume_json, jd_json FROM analyses WHERE id = ?",
-        (analysis_id,),
-    ).fetchone()
+    if session_id:
+        row = conn.execute(
+            "SELECT report_json, resume_json, jd_json FROM analyses "
+            "WHERE id = ? AND session_id = ?",
+            (analysis_id, session_id),
+        ).fetchone()
+    else:
+        row = conn.execute(
+            "SELECT report_json, resume_json, jd_json FROM analyses WHERE id = ?",
+            (analysis_id,),
+        ).fetchone()
     if not row:
         return None
     return {
@@ -222,12 +246,22 @@ def list_analyses(
     candidate_email: str | None = None,
     min_score: float | None = None,
     db_path: Path | str | None = None,
+    session_id: str | None = None,
 ) -> dict[str, Any]:
-    """Paginated history. Filters are parameterized, never interpolated."""
+    """
+    Paginated history, scoped to a browser session.
+
+    session_id scoping exists because this runs on a public URL. Without it
+    every visitor sees every other visitor's scans -- candidate names, scores
+    and job titles -- which is other people's resume data.
+    """
     limit = max(1, min(limit, 100))
     offset = max(0, offset)
 
     where, params = [], []
+    if session_id:
+        where.append("session_id = ?")
+        params.append(session_id)
     if candidate_email:
         where.append("candidate_email = ?")
         params.append(candidate_email)
