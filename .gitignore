@@ -1,11 +1,28 @@
+# Virtual environments
 .venv/
 venv/
+env/
+
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Runtime data — the analysis history contains parsed resume content
 data/*.db
 data/*.db-wal
 data/*.db-shm
+
+# Secrets
 .env
+*.key
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Editors
 .vscode/
 .idea/
+*.swp

@@ -171,6 +171,17 @@ and the cap appears as a visible line in the breakdown.
 
 ---
 
+## Deploying
+
+The repo includes `render.yaml` for one-click deployment on Render's free tier.
+Point Render at the repository and it picks up the config automatically.
+
+Two caveats on the free tier: instances sleep after ~15 minutes of inactivity and
+take roughly 50 seconds to wake, and the filesystem is ephemeral, so `ATS_DB_PATH`
+points at `/tmp` and analysis history resets on every redeploy. Both are fine for
+a demo link and unsuitable for production. `allow_origins` in `app/api/main.py` is
+also set to `*` and should be narrowed before any real deployment.
+
 ## Web interface
 
 Served at `/` as a single dependency-free HTML file: no build step, no CDN, no
