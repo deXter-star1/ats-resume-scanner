@@ -1,5 +1,8 @@
 # Advanced ATS Resume Scanner
 
+**Live demo:** https://ats-resume-scanner-mhgx.onrender.com
+*(free tier — the first request may take ~50 seconds while the instance wakes)*
+
 Analyzes a resume against a job description and produces an explainable ATS
 compatibility report: a 0-100 score, a component-by-component breakdown, matched
 and missing skills, resume quality analysis, and prioritized improvement
@@ -21,6 +24,8 @@ pip install -r requirements.txt
 python tests/smoke_api.py            # 37 checks
 uvicorn app.api.main:app --reload
 ```
+
+Then open **http://127.0.0.1:8000** for the web interface, or **http://127.0.0.1:8000/docs** for the API reference. Those addresses are local to whichever machine is running the server — to try the tool without installing anything, use the live demo linked at the top.
 
 Then open **http://127.0.0.1:8000** for the web interface, or
 **http://127.0.0.1:8000/docs** for the interactive API reference.
